@@ -27,19 +27,28 @@
 CREATE DATABASE exhibition_practice;
 ```
 
-По умолчанию проект ожидает PostgreSQL на `localhost:5432`, пользователя
-`postgres` и пароль `1111`. Настройки можно изменить в `backend/.env`.
+Проект ожидает PostgreSQL на `localhost:5432`. Параметры подключения задаются
+в локальном файле `backend/.env`.
+
+Все команды ниже выполняются из корневой папки скачанного проекта. Её имя и
+расположение не имеют значения: это может быть `hall-app` после `git clone`,
+`hall-app-main` после распаковки ZIP или любое другое имя.
 
 ## 2. Запуск backend
 
 ```bat
-cd /d D:\PRACTICE\backend
+cd backend
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 copy .env.example .env
 uvicorn app.main:app --reload
 ```
+
+Файл `.env.example` хранится в Git и содержит структуру необходимых настроек.
+Команда `copy` создаёт из него локальный `.env`. После копирования укажите в
+`.env` пароль своего PostgreSQL и замените секрет JWT. Сам `.env` намеренно
+исключён из Git, чтобы пароли и секреты не попадали в публичный репозиторий.
 
 После первого запуска таблицы и пользователь администратора создаются
 автоматически.
@@ -50,14 +59,15 @@ uvicorn app.main:app --reload
 - логин: `admin`
 - пароль: `admin`
 
-Пароль и секрет JWT необходимо изменить в `.env` перед публикацией.
+Пароль администратора и секрет JWT необходимо изменить в `.env` перед
+использованием приложения вне учебной локальной среды.
 
 ## 3. Запуск frontend
 
 Потребуется Node.js 20 или новее.
 
 ```bat
-cd /d D:\PRACTICE\frontend
+cd frontend
 npm install
 npm run dev
 ```
@@ -69,7 +79,7 @@ npm run dev
 Тесты используют временную SQLite-базу и не изменяют PostgreSQL:
 
 ```bat
-cd /d D:\PRACTICE\backend
+cd backend
 .venv\Scripts\activate
 pytest
 ```
